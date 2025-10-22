@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Object = UnityEngine.Object;
 
 /// <summary>
 /// 资源加载管理器
@@ -27,5 +29,24 @@ public class ResManager : BaseManager<ResManager>
         yield return request;
         //将加载到的资源返回给调用者
         callback?.Invoke(request.asset as T);
+    }
+    
+    /// <summary>
+    /// 异步加载资源
+    /// </summary>
+    /// <param name="path">资源路径</param>
+    /// <param name="type">资源类型</param>
+    /// <param name="callback">加载完成回调</param>
+    public void LoadAsync (string path,Type type, UnityAction<Object> callback) 
+    {
+        MonoManager.Instance.StartCoroutine(RealLoadAsync(path,type, callback));
+    }
+    private IEnumerator RealLoadAsync(string path,Type type,UnityAction<Object> callback) 
+    {
+        // 异步加载资源
+        ResourceRequest request = Resources.LoadAsync(path,type);
+        yield return request;
+        //将加载到的资源返回给调用者
+        callback?.Invoke(request.asset);
     }
 }
