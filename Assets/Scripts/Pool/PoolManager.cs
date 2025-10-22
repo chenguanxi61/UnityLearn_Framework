@@ -9,6 +9,8 @@ public class PoolData
     public Transform parent; // 抽屉父节点
     private Stack<GameObject> poolStack = new Stack<GameObject>(); // 未使用对象
     private List<GameObject> usingList = new List<GameObject>();   // 使用中对象
+    
+    private int maxNum;
 
     public int Count => poolStack.Count;
     public int UsingCount => usingList.Count;
@@ -17,6 +19,7 @@ public class PoolData
     {
         parent = new GameObject(name + "_Pool").transform;
         parent.SetParent(poolRoot);
+        
     }
 
     /// <summary>

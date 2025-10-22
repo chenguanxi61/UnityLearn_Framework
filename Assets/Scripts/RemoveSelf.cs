@@ -13,5 +13,10 @@ public class RemoveSelf : MonoBehaviour
     {
         PoolManager.Instanse.PushObj(name, gameObject);
     }
+
+    void Update()
+    {
+        
+    }
    
 }
